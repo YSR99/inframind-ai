@@ -1,3 +1,10 @@
+
+import sys
+import os
+
+project_root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, project_root)
+
 from backend.core.openrouter_config import client
 
 response = client.chat.completions.create(
