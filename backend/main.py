@@ -1,1 +1,0 @@
-print("InfraMind AI initialized")
