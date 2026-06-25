@@ -1,18 +1,33 @@
 import fitz
 import re 
 
-def clean_text ( text):
-    text = re.sub(r'\n+' , '\n', text)
-    text = re.sub(r'\s+' , ' ', text)
-    noise = [
-    "Public Disclosure Authorized",
-    "WORLD DEVELOPMENT REPORT"
-]
+import re
 
-    for word in noise:
-        text  = text.replace(word ,"")
-    return text.strip()
+def clean_text(text: str) -> str:
+    if not text:
+        return ""
     
+    noise_patterns = [
+        r"(?i)Page\s+\d+(?:\s+of\s+\d+)?",  
+        r"\b\d{1,2}/\d{1,2}/\d{2,4}\b",     
+    ]
+    
+    combined_noise_regex = re.compile("|".join(noise_patterns))
+    
+    cleaned_lines = []
+    for line in text.splitlines():
+        line = combined_noise_regex.sub("", line)
+        
+        line = re.sub(r'[ \t]+', ' ', line).strip()
+        
+        if line and line not in [".", "-", "•"]:
+            cleaned_lines.append(line)
+            
+    text = "\n".join(cleaned_lines)
+    
+    text = re.sub(r'\n{3,}', '\n\n', text)
+    
+    return text.strip()
 
 
 

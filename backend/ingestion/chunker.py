@@ -1,5 +1,5 @@
 
-def chunk_text(page , chunk_size = 150 , overlap= 30 ):
+def chunk_text(page , chunk_size = 230 , overlap= 30 ):
     chunks = []
     chunk_id = 0
     

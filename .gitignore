@@ -1,6 +1,22 @@
+# Python
 venv/
-.env
 __pycache__/
 *.pyc
-.DS_Store
+
+# VS Code
+.vscode/
+tempCodeRunnerFile.py
+
+# Environment
+.env
+
+# Data
+data/raw/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Mac
+.DS_Store
+
+OS.pdf

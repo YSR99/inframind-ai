@@ -1,23 +1,15 @@
-from sentence_transformers import SentenceTransformer
-from backend.embeddings.embedder import embed_chunks
-model = SentenceTransformer("all-MiniLM-L6-v2")
-from backend.ingestion.pdf_parser import extract_text_from_pdf
-from backend.ingestion.chunker import chunk_text
-from backend.retrieval.retriever import retrieve_top
-pdf_text = extract_text_from_pdf("/Users/rana/Desktop/inframind-ai/data/raw/OS.pdf")
+from backend.core.model_loader import model
+from backend.db.chroma_store import  query_chunks
+from pathlib import Path
 
-chunks = chunk_text(pdf_text)
-print("Total Chunks:", len(chunks))
-embedded_chunks = embed_chunks(chunks, model)
 
-query = "What is OS"
+query = input("Ask question: ")
+
 query_embedding = model.encode(query)
-results = retrieve_top(query_embedding,embedded_chunks, k=5 )
-
+results = query_chunks(query_embedding)
 
 for result in results:
-    print("\n====================")
-    print("Score:", result["score"])
-    print("Page:", result["page"])
-    print("Chunk:", result["chunk_id"])
-    print(result["text"][:500])
+    print("\n---")
+    print(f'Document: {result["document"]}')
+    print(f'Page: {result["page"]}')
+    print(f'Text: {result["text"][:300]}...')
