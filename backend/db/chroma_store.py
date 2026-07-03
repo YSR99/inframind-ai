@@ -24,10 +24,14 @@ def stored_chunks(embedded_chunks, document_name):
         
     )
 
+def clear_collection():
+    collection.delete(where={})
+    print("Collection cleared")
+
 def query_chunks(query_embedding):
     results = collection.query(
         query_embeddings=[query_embedding],
-        n_results=3
+        n_results=6
     )
 
     documents = results["documents"][0]

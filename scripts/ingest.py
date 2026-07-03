@@ -12,7 +12,7 @@ from backend.db.chroma_store import stored_chunks
 
 from pathlib import Path
 
-path = "/Users/rana/Desktop/inframind-ai/data/raw/OS.pdf"
+path = "/Users/rana/Desktop/inframind-ai/data/raw/sample_report.pdf"
 document_name = Path(path).name
 
 
@@ -23,3 +23,4 @@ chunks = chunk_text(pdf_text)
 embedded_chunks = embed_chunks(chunks, model)
 
 stored_chunks(embedded_chunks, document_name)
+

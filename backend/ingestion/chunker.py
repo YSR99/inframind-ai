@@ -30,7 +30,7 @@ def clean_text(text):
     return cleaned_text
 
 
-def chunk_text(pages, chunk_size=150, overlap=30):
+def chunk_text(pages, chunk_size=350, overlap=80):
     """
     Paragraph-aware chunking with overlap.
     """
