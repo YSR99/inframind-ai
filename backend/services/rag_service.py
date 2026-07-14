@@ -41,6 +41,13 @@ class RAGService:
             }
 
     def ask(self, query):
+
+        if not query.strip():
+            return {
+                "status": "error",
+                "message": "Question cannot be empty."
+            }
+
         try:
             query_embedding = self.model.encode(query).tolist()
 

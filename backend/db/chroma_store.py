@@ -25,8 +25,18 @@ def stored_chunks(embedded_chunks, document_name):
     )
 
 def clear_collection():
-    collection.delete(where={})
-    print("Collection cleared")
+    global collection
+
+    print(f"Before: {collection.count()}")
+
+    # Delete the entire collection
+    client.delete_collection(name="documents")
+
+    # Create a fresh empty collection
+    collection = client.get_or_create_collection(name="documents")
+
+    print(f"After: {collection.count()}")
+
 
 def query_chunks(query_embedding):
     results = collection.query(
