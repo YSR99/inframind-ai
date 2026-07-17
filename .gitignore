@@ -1,36 +1,37 @@
 # Python
+__pycache__/
+*.py[cod]
+*$py.class
 
+# Virtual Environment
 venv/
-**pycache**/
-*.pyc
-*.pyo
-*.pyd
+env/
 
-# Environment
-
+# Environment Variables
 .env
 
-# Data files
-
-data/raw/
-data/processed/
-
-# Vector DB
-
-chroma_db/
-
-# Jupyter
-
-.ipynb_checkpoints/
-
-# macOS
-
-.DS_Store
-
 # VS Code
-
 .vscode/
 
-# Temp files
+# macOS
+.DS_Store
 
+# Chroma Database
+chroma_db/
+
+# Uploaded PDFs
+data/raw/
+
+# Streamlit
+.streamlit/
+
+# Temporary files
 tempCodeRunnerFile.py
+
+# Logs
+*.log
+
+# Cache
+.pytest_cache/
+
+.agents/
