@@ -1,6 +1,6 @@
 import requests
 
-BASE_URL = "inframind-ai-production.up.railway.app"
+BASE_URL = "https://inframind-ai-production.up.railway.app"
 
 
 def upload_document(uploaded_file):
