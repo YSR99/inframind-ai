@@ -7,4 +7,4 @@ app = FastAPI()
 def home():
     return {"message": "InfraMind AI running"}
 
-app.include_router(router, prefix="/rag")
+app.include_router(router)
