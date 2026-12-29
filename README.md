@@ -35,7 +35,7 @@ inframind-ai/
 ## Running it locally
 
 ```bash
-git clone https://github.com/<your-username>/inframind-ai.git
+git clone https://github.com/YSR99/inframind-ai.git
 cd inframind-ai
 python -m venv venv
 source venv/bin/activate   # venv\Scripts\activate on Windows
